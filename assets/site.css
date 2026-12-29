@@ -1,0 +1,62 @@
+/* Ensō 円相: the scrolls hang from one line across a plain wall; below, each circle close up. */
+:root {
+  --wall: #e9e7e1; --ink: #1c1d20; --soft: #5d5e62; --line: #c6c3ba; --gold: #8a6a22;
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --wall: #2b2a28; --ink: #ece8de; --soft: #b0aca2; --line: #4a4844; --gold: #c9af69; color-scheme: dark; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0 auto; max-width: 1120px; background: var(--wall); color: var(--ink);
+  font: 400 18px/1.85 var(--body);
+  padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+}
+html { background: var(--wall); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+h1, h2 { font-family: var(--display); font-weight: 500; line-height: 1.25; margin: 0; }
+h2 { font-size: 26px; }
+.label { font: 400 12px/1.6 var(--mono); letter-spacing: .12em; color: var(--soft); }
+
+.family-mark { display: block; width: 48px; margin: 24px auto 0; line-height: 0; }
+.family-mark img { display: block; width: 48px; height: 48px; }
+
+.site-header { text-align: center; padding: 40px 0 56px; }
+.site-header h1 { font-size: clamp(34px, 5vw, 48px); }
+.site-header h1 a { text-decoration: none; }
+.site-header p { margin: 8px 0 0; color: var(--soft); }
+
+/* The wall: equal heights, one hanging line */
+.wall { display: flex; justify-content: center; gap: clamp(12px, 6vw, 88px); border-top: 1px solid var(--line); }
+.hung { flex: 0 1 auto; min-width: 0; text-align: center; text-decoration: none; }
+.hung img { width: auto; max-height: min(78vh, 760px); filter: drop-shadow(0 10px 14px rgb(0 0 0 / .22)); }
+.hung .label { display: block; margin-top: 20px; }
+.hung:hover .label { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .4em; }
+
+.closer { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 64px); align-items: end; margin-top: 112px; scroll-margin-top: 24px; }
+.closer .label { margin: 6px 0 16px; }
+.closer p:last-child { margin: 0; }
+.see-also { margin: 96px 0 0; color: var(--soft); }
+
+.mailing-list { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(24px, 5vw, 64px); margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.7; }
+.mailing-list p { margin: 8px 0 0; color: var(--soft); }
+.mailing-list label[for] { display: block; font: 400 12px/1.6 var(--mono); letter-spacing: .12em; margin-bottom: 8px; }
+.list-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.list-row input { flex: 1 1 220px; min-width: 0; min-height: 44px; padding: 0 12px; font: 400 16px var(--body); color: var(--ink); background: transparent; border: 1px solid var(--soft); border-radius: 0; }
+.list-row button { min-height: 44px; padding: 0 24px; font: 400 15px var(--body); color: var(--wall); background: var(--ink); border: 0; border-radius: 0; cursor: pointer; }
+
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; margin-top: 56px; padding: 24px 0 40px; border-top: 1px solid var(--line); font: 400 12px/1.7 var(--mono); letter-spacing: .04em; color: var(--soft); }
+.site-footer p { margin: 0; }
+
+@media (max-width: 640px) {
+  .site-header { padding: 28px 0 40px; }
+  .closer, .mailing-list { grid-template-columns: minmax(0, 1fr); }
+  .closer { margin-top: 72px; }
+}
