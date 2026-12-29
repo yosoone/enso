@@ -50,7 +50,7 @@ def main():
         size_line = f'<br>{e(w["size"])}' if w.get("size") else ""
         status_line = f'<br>{e(w["status"])}' if w.get("status") else ""
         offer_line = (f'    <p class="offer"><a class="button" href="{e(w["offer"])}?work={quote(w["title"] + " (" + w["ref"] + ")")}">Make an offer</a>'
-                      f'<span>Opens the contact form on the Shinsei site, with the reference {e(w["ref"])} filled in.</span></p>\n'
+                      f'<span>Opens the contact form with the reference {e(w["ref"])} filled in.</span></p>\n'
                       if w.get("offer") else "")
         first = ' fetchpriority="high"' if n == 0 else ""
         wall.append(
