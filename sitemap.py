@@ -46,6 +46,7 @@ def main():
         alt = f'{w["title"]}: {w["alt"]}. {w["medium"]} by Yoso'
         sw, sh = size(ROOT / "images" / w["scroll"])
         pw, ph = size(ROOT / "images" / w["paper"])
+        size_line = f'<br>{e(w["size"])}' if w.get("size") else ""
         first = ' fetchpriority="high"' if n == 0 else ""
         wall.append(
             f'<a class="hung" href="#{w["id"]}"><img src="images/{w["scroll"]}" alt="{e(alt)}" '
@@ -55,7 +56,7 @@ def main():
             f'  <img src="images/{w["paper"]}" alt="{e(w["title"])}, close up: the ink circle on its paper" '
             f'width="{pw}" height="{ph}" loading="lazy">\n'
             f'  <div>\n    <h2 id="{w["id"]}-h">{e(w["title"])}</h2>\n'
-            f'    <p class="label">{e(meta)}</p>\n    <p>{e(w["note"])}</p>\n  </div>\n</section>')
+            f'    <p class="label">{e(meta)}{size_line}</p>\n    <p>{e(w["note"])}</p>\n  </div>\n</section>')
         urls += [w["scroll"], w["paper"]]
     page = ROOT / "index.html"
     text = page.read_text(encoding="utf-8")

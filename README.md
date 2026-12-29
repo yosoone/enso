@@ -14,7 +14,7 @@ This site is public: never add owners, prices, locations or folder paths.
 ## Add or correct a scroll
 
 1. Put the two pictures in `images/`. If the scroll has no cut-out picture, ask Claude to make one.
-2. Edit `assets/works.json`.
+2. Edit `assets/works.json`. Sizes go in `size`, height first: `Paper 43 × 31 cm, mounted 110 × 50 cm`. Leave it out if not known.
 3. Run `python3 sitemap.py`. It writes the works into the page and the sitemap.
 4. Publish with `python3 release.py "What changed"`.
 
@@ -28,7 +28,7 @@ GitHub Pages, from branch `main`, folder `/ (root)`. The address comes from `CNA
 
 ## Still to confirm
 
-- The medium of Enso 2 and Enso 3, and the size of all three
+- The medium of Enso 2 and Enso 3, and their sizes
 - Whether 'Enso 2' and 'Enso 3' are the final titles
 - A photograph of Enso 3 in true colour: this one has a pink cast
 
