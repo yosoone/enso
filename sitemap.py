@@ -13,6 +13,7 @@ import re
 import struct
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://enso.yoso.one/"
@@ -48,8 +49,8 @@ def main():
         pw, ph = size(ROOT / "images" / w["paper"])
         size_line = f'<br>{e(w["size"])}' if w.get("size") else ""
         status_line = f'<br>{e(w["status"])}' if w.get("status") else ""
-        offer_line = (f'    <p class="offer"><a class="button" href="{e(w["offer"])}">Make an offer</a>'
-                      f'<span>Opens the contact form on the Shinsei site. Please name {e(w["title"])}.</span></p>\n'
+        offer_line = (f'    <p class="offer"><a class="button" href="{e(w["offer"])}?work={quote(w["title"] + " (" + w["ref"] + ")")}">Make an offer</a>'
+                      f'<span>Opens the contact form on the Shinsei site, with the reference {e(w["ref"])} filled in.</span></p>\n'
                       if w.get("offer") else "")
         first = ' fetchpriority="high"' if n == 0 else ""
         wall.append(

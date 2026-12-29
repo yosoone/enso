@@ -14,7 +14,7 @@ This site is public: never add owners, prices, locations or folder paths.
 ## Add or correct a scroll
 
 1. Put the two pictures in `images/`. If the scroll has no cut-out picture, ask Claude to make one.
-2. Edit `assets/works.json`. Sizes go in `size`, height first: `Paper 43 × 31 cm, mounted 110 × 50 cm`. Leave it out if not known. `status` says 'Private collection' or 'Available, open to offers'; `offer` is the page the 'Make an offer' button opens. When a scroll sells, change `status` and remove `offer`.
+2. Edit `assets/works.json`. Sizes go in `size`, height first: `Paper 43 × 31 cm, mounted 110 × 50 cm`. Leave it out if not known. `status` says 'Private collection' or 'Available, open to offers'; `offer` is the page the 'Make an offer' button opens, with the title and `ref` (the catalogue number) filled in. When a scroll sells, change `status` and remove `offer`.
 3. Run `python3 sitemap.py`. It writes the works into the page and the sitemap.
 4. Publish with `python3 release.py "What changed"`.
 
