@@ -47,6 +47,10 @@ def main():
         sw, sh = size(ROOT / "images" / w["scroll"])
         pw, ph = size(ROOT / "images" / w["paper"])
         size_line = f'<br>{e(w["size"])}' if w.get("size") else ""
+        status_line = f'<br>{e(w["status"])}' if w.get("status") else ""
+        offer_line = (f'    <p class="offer"><a class="button" href="{e(w["offer"])}">Make an offer</a>'
+                      f'<span>Opens the contact form on the Shinsei site. Please name {e(w["title"])}.</span></p>\n'
+                      if w.get("offer") else "")
         first = ' fetchpriority="high"' if n == 0 else ""
         wall.append(
             f'<a class="hung" href="#{w["id"]}"><img src="images/{w["scroll"]}" alt="{e(alt)}" '
@@ -56,7 +60,7 @@ def main():
             f'  <img src="images/{w["paper"]}" alt="{e(w["title"])}, close up: the ink circle on its paper" '
             f'width="{pw}" height="{ph}" loading="lazy">\n'
             f'  <div>\n    <h2 id="{w["id"]}-h">{e(w["title"])}</h2>\n'
-            f'    <p class="label">{e(meta)}{size_line}</p>\n    <p>{e(w["note"])}</p>\n  </div>\n</section>')
+            f'    <p class="label">{e(meta)}{size_line}{status_line}</p>\n    <p>{e(w["note"])}</p>\n{offer_line}  </div>\n</section>')
         urls += [w["scroll"], w["paper"]]
     page = ROOT / "index.html"
     text = page.read_text(encoding="utf-8")

@@ -42,7 +42,7 @@ h2 { font-size: 26px; }
 
 .closer { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 64px); align-items: end; margin-top: 112px; scroll-margin-top: 24px; }
 .closer .label { margin: 6px 0 16px; }
-.closer p:last-child { margin: 0; }
+.closer p:not(.label):not(.offer) { margin: 0; }
 .see-also { margin: 96px 0 0; color: var(--soft); }
 
 .mailing-list { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(24px, 5vw, 64px); margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.7; }
@@ -60,3 +60,8 @@ h2 { font-size: 26px; }
   .closer, .mailing-list { grid-template-columns: minmax(0, 1fr); }
   .closer { margin-top: 72px; }
 }
+
+.offer { margin: 24px 0 0; }
+.offer .button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; font-size: 15px; color: var(--wall); background: var(--ink); text-decoration: none; }
+.offer .button:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+.offer span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--soft); }
