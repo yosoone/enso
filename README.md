@@ -28,7 +28,7 @@ GitHub Pages, from branch `main`, folder `/ (root)`. The address comes from `CNA
 
 ## Still to confirm
 
-- The medium of Enso 2 and Enso 3, and their sizes
+- The medium and size of Enso 3
 - Whether 'Enso 2' and 'Enso 3' are the final titles
 - A photograph of Enso 3 in true colour: this one has a pink cast
 
